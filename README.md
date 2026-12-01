@@ -6,7 +6,7 @@ Página de **una sola pantalla**, minimalista y pensada para celular, para una r
 
 **🔗 Demo en vivo:** https://bmes935.github.io/radio-parque-pwa/ (abrila desde el celular e instalala como app)
 
-*La radio "Radio Parque 94.5" es ficticia. Audio de demostración: [Radio Paradise](https://radioparadise.com).*
+*La radio "Radio Parque 94.5" es ficticia. Audio y datos de "Ahora suena" de demostración: [KEXP 90.3 FM](https://www.kexp.org) (Seattle).*
 
 ## ✨ Funcionalidades
 
@@ -20,7 +20,7 @@ Página de **una sola pantalla**, minimalista y pensada para celular, para una r
 | Acceso a WhatsApp | Botón `wa.me` con mensaje precargado |
 | Modo app (PWA) + https | Manifest, íconos (incluido *maskable*), Service Worker con caché offline y botón "Instalar app" |
 
-**Extras:** controles en la pantalla de bloqueo (Media Session API), el stream se corta al pausar para no gastar datos, se respeta `prefers-reduced-motion` y se cuida la accesibilidad (aria-labels, contraste).
+**Extras (no pedidos por el cliente):** bloque **"Ahora suena"** con tema, artista y tapa del disco, que se actualiza solo (compatible con KEXP, servidores Icecast o un JSON simple, se configura en `config.js`);  también controles en la pantalla de bloqueo con el tema actual (Media Session API), el stream se corta al pausar para no gastar datos, se respeta `prefers-reduced-motion` y se cuida la accesibilidad (aria-labels, contraste).
 
 ## 🗂️ Estructura
 

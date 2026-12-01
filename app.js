@@ -84,6 +84,85 @@
     }
   }
 
+  /* ---------- Ahora suena (tema actual) ---------- */
+  var AS = C.ahoraSuena || {};
+  if (AS.url) iniciarAhoraSuena();
+
+  function iniciarAhoraSuena() {
+    var caja = $("ahora");
+    var tapa = $("ahoraTapa");
+    var temaEl = $("ahoraTema");
+    var artistaEl = $("ahoraArtista");
+    var ultimo = "";
+
+    // Cada proveedor devuelve los datos con una forma distinta:
+    // estas funciones los llevan todos a { tema, artista, tapa }.
+    var LECTORES = {
+      kexp: function (j) {
+        var p = j.results && j.results[0];
+        if (!p) return null;
+        if (p.play_type !== "trackplay") return { tema: "En el aire", artista: "Habla el conductor", tapa: "" };
+        return { tema: p.song, artista: p.artist, tapa: p.thumbnail_uri || p.image_uri || "" };
+      },
+      icecast: function (j) {
+        var s = j.icestats && j.icestats.source;
+        if (Array.isArray(s)) s = s[0];
+        if (!s || !s.title) return null;
+        // Icecast suele mandar "Artista - Tema" en un solo texto
+        var partes = String(s.title).split(" - ");
+        return partes.length > 1
+          ? { artista: partes.shift(), tema: partes.join(" - "), tapa: "" }
+          : { tema: s.title, artista: s.artist || "", tapa: "" };
+      },
+      simple: function (j) {
+        if (!j.title) return null;
+        return { tema: j.title, artista: j.artist || "", tapa: j.cover || "" };
+      }
+    };
+    var leer = LECTORES[AS.formato] || LECTORES.simple;
+
+    function actualizar() {
+      if (document.hidden) return; // no gastar datos con la pantalla apagada
+      fetch(AS.url, { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (j) {
+          var d = leer(j);
+          if (!d || !d.tema) return;
+          var clave = d.tema + "|" + d.artista;
+          if (clave === ultimo) return; // no cambió la canción
+          ultimo = clave;
+
+          temaEl.textContent = d.tema;
+          artistaEl.textContent = d.artista;
+          if (d.tapa && /^https:\/\//i.test(d.tapa)) {
+            tapa.src = d.tapa;
+            tapa.hidden = false;
+          } else {
+            tapa.hidden = true;
+          }
+          caja.hidden = false;
+
+          // También se ve en la pantalla de bloqueo del celular
+          if ("mediaSession" in navigator && window.MediaMetadata) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: d.tema,
+              artist: d.artista + " · " + (C.nombre || ""),
+              artwork: d.tapa
+                ? [{ src: d.tapa, sizes: "512x512" }]
+                : [{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }]
+            });
+          }
+        })
+        .catch(function () { /* si falla, se deja el último dato que había */ });
+    }
+
+    actualizar();
+    setInterval(actualizar, (AS.cadaSegundos || 20) * 1000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) actualizar();
+    });
+  }
+
   /* ---------- Redes ---------- */
   var ICONOS = {
     instagram: '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 1.8a3.7 3.7 0 0 0-3.7 3.7v9a3.7 3.7 0 0 0 3.7 3.7h9a3.7 3.7 0 0 0 3.7-3.7v-9a3.7 3.7 0 0 0-3.7-3.7z"/>',

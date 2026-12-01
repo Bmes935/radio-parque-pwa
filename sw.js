@@ -3,7 +3,7 @@
  * - Planilla de Google Sheets: siempre de la red (con respaldo al caché).
  * - Stream de audio: NUNCA se cachea.
  * Al cambiar archivos, subir el número de VERSION para forzar la actualización. */
-var VERSION = "radio-v1";
+var VERSION = "radio-v2";
 var ARCHIVOS = [
   "./",
   "index.html",

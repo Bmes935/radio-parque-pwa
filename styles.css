@@ -85,6 +85,26 @@ body { overflow-x: hidden; }
 .reproduciendo .player-estado { color: var(--texto); }
 @keyframes latido { 50% { opacity: 0.3; } }
 
+/* "Ahora suena" */
+.ahora {
+  width: 100%;
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 8px;
+}
+.ahora[hidden] { display: none; }
+.ahora-tapa { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: var(--borde); }
+.ahora-tapa[hidden] { display: none; }
+.ahora-texto { display: flex; flex-direction: column; min-width: 0; }
+.ahora-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: var(--acento-2); }
+.ahora-texto strong, .ahora-texto span:last-child {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ahora-texto strong { font-size: 1rem; }
+.ahora-texto span:last-child { font-size: 0.85rem; color: var(--texto-suave); }
+
 .btn-play {
   position: relative;
   width: 96px; height: 96px;

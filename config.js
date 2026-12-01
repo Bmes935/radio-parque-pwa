@@ -20,7 +20,19 @@ window.RADIO_CONFIG = {
 
   // Opción B (demo / respaldo): si playerEmbed está vacío, se usa este stream
   // con un reproductor propio liviano.
-  streamUrl: "https://stream.radioparadise.com/mp3-128",
+  streamUrl: "https://kexp-mp3-128.streamguys1.com/kexp128.mp3",
+
+  // --- "Ahora suena" (tema actual) ---
+  // URL que devuelve qué canción está sonando (la da el proveedor del streaming).
+  // Dejar url: "" para ocultar el bloque.
+  // formato: "kexp"    -> API de KEXP (demo)
+  //          "icecast" -> servidores Icecast (status-json.xsl), muy comunes en radios
+  //          "simple"  -> JSON con campos artist / title / cover
+  ahoraSuena: {
+    url: "https://api.kexp.org/v2/plays/?limit=1",
+    formato: "kexp",
+    cadaSegundos: 20
+  },
 
   // --- Redes sociales (dejar "" para ocultar un ícono) ---
   redes: {
