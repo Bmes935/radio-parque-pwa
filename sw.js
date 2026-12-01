@@ -7,9 +7,9 @@ var VERSION = "radio-v2";
 var ARCHIVOS = [
   "./",
   "index.html",
-  "styles.css",
-  "app.js",
-  "config.js",
+  "styles.css?v=2",
+  "app.js?v=2",
+  "config.js?v=2",
   "manifest.webmanifest",
   "data/novedades.csv",
   "icons/logo.svg",
